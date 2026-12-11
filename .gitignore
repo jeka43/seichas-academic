@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+backups
+bot.log
+context
+dist
+models
+node_modules
+src/generated
+.claude/settings.local.json
+.DS_Store
+*.sql
+*.sql.gz
+!prisma/migrations/**/migration.sql

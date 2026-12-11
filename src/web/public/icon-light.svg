@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1024" height="1024">
+<defs>
+  <radialGradient id="bg" cx="45%" cy="40%" r="85%"><stop offset="0" stop-color="#fbfcff"/><stop offset=".65" stop-color="#eef2fa"/><stop offset="1" stop-color="#dfe6f4"/></radialGradient>
+  <linearGradient id="road" gradientUnits="userSpaceOnUse" x1="560" y1="905" x2="760" y2="760">
+    <stop offset="0" stop-color="#3c5079" stop-opacity="0"/><stop offset=".55" stop-color="#3c5079" stop-opacity="1"/>
+  </linearGradient>
+  <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="150" y1="1055" x2="455" y2="905">
+    <stop offset="0" stop-color="#0a84ff" stop-opacity="0"/><stop offset=".55" stop-color="#0a84ff"/><stop offset="1" stop-color="#22c8ff"/>
+  </linearGradient>
+  <radialGradient id="flagGlow"><stop offset="0" stop-color="#ffb21e" stop-opacity=".75"/><stop offset="1" stop-color="#ffb21e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="flag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc23a"/><stop offset="1" stop-color="#ffa50f"/></linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1254" height="1254" fill="url(#bg)"/>
+<circle cx="960" cy="275" r="190" fill="url(#flagGlow)"/>
+<path d="M150 1055 C260 1040 360 990 455 905" fill="none" stroke="url(#trail)" stroke-width="34" stroke-linecap="round" filter="url(#blur)" opacity=".85"/>
+<path d="M150 1055 C260 1040 360 990 455 905" fill="none" stroke="url(#trail)" stroke-width="16" stroke-linecap="round"/>
+<path d="M560 905 C700 870 840 820 835 745 C830 700 790 680 737 675 C650 652 548 628 542 588 C536 545 640 516 722 508 C800 497 905 488 918 466 C930 446 882 440 830 446" fill="none" stroke="url(#road)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M858 442 L858 222" stroke="#1c3866" stroke-width="20" stroke-linecap="round"/>
+<path d="M878 228 C930 248 990 212 1048 254 L1030 332 C975 300 925 346 878 318 Z" fill="url(#flag)"/>
+<circle cx="722" cy="508" r="29" fill="#ffffff" stroke="#14284c" stroke-width="6"/>
+<circle cx="737" cy="675" r="29" fill="#ffffff" stroke="#14284c" stroke-width="6"/>
+<path d="M352 873 L598 785 Q612 780 606 794 L500 1010 Q492 1024 488 1008 L466 912 Q463 902 452 899 Z" fill="#1c3866" stroke="#1c3866" stroke-width="14" stroke-linejoin="round"/>
+</svg>

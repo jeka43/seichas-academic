@@ -1,0 +1,82 @@
+# Отдельный compose на VPS вне РФ (доступ к LLM API). Не в одном контейнере с Учебный проект.
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://dispatcher:${POSTGRES_PASSWORD:-dispatcher}@db:5432/dispatcher
+      WHISPER_MODEL: /models/ggml-${WHISPER_SIZE:-small}.bin
+      # Свой Codex пользователей: каталог на каждого (права 700) и отдельный системный uid = 10000 + id
+      CODEX_USERS_DIR: /var/lib/dispatcher/codex-users
+      CODEX_UID_BASE: "10000"
+    volumes:
+      - codex-home:/root/.codex # вход в Codex владельца переживает пересборку
+      - codex-users:/var/lib/dispatcher/codex-users
+      - whisper-models:/models
+    expose:
+      - "8080" # снаружи — только через Caddy (HTTPS)
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # HTTPS и сертификаты для веб-приложения (DOMAIN в .env)
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - bot
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dispatcher
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dispatcher}
+      POSTGRES_DB: dispatcher
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dispatcher"]
+      interval: 5s
+      retries: 10
+
+  # Ежедневный pg_dump, хранит 14 последних
+  backup:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-dispatcher}
+    volumes:
+      - ./backups:/backups
+    # Пустой/неудачный дамп не сохраняем и повторяем через минуту
+    entrypoint: >
+      sh -c 'while true; do
+        f=/backups/dispatcher-$$(date +%F).sql.gz;
+        pg_dump -h db -U dispatcher dispatcher | gzip > $$f.part;
+        if [ $$(stat -c %s $$f.part) -gt 200 ]; then
+          mv $$f.part $$f; echo "backup ok: $$f";
+          ls -1t /backups/*.sql.gz | tail -n +15 | xargs -r rm;
+          sleep 86400;
+        else rm -f $$f.part; echo "backup failed, retry in 60s"; sleep 60; fi; done'
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  codex-home:
+  codex-users:
+  whisper-models:
+  caddy-data:
+  caddy-config:

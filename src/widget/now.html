@@ -1,0 +1,96 @@
+<style>
+:root{--a:var(--tg-theme-button-color);--h:var(--tg-theme-hint-color);--s:var(--tg-theme-secondary-bg-color);--l:var(--tg-theme-link-color)}
+body{margin:0;padding:14px 14px 12px;font-family:system-ui}
+.in{animation:in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ey{font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.pl,.c{font-size:.78em;font-weight:500;color:var(--h);background:var(--s);border-radius:99px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t{font-size:1.28em;font-weight:600;letter-spacing:-.02em;line-height:1.22}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 10px}
+.c{display:flex;align-items:center;gap:5px}
+.c i{width:7px;height:7px;border-radius:50%}
+.st{background:var(--s);border-radius:14px;padding:10px 12px;line-height:1.3}
+.st b,.lh{display:block;font-size:.68em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--h);margin-bottom:3px}
+.lh{margin:14px 2px 6px}
+.w{font-size:.82em;color:var(--h);margin-top:8px;line-height:1.3}
+.r,.g{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:12px}
+.g{grid-template-columns:1fr 1fr;margin-top:10px}
+button{margin:0;border:0;border-radius:12px;min-height:44px;font:inherit;font-weight:600;font-size:.95em;background:var(--s);color:var(--l);transition:transform .12s}
+button:active{transform:scale(.96)}
+.p{background:var(--a);color:var(--tg-theme-button-text-color)}
+.ti{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--tg-theme-text-color);font-weight:500;font-size:.9em}
+.ti span{font-size:1.2em}
+.ls{background:var(--s);border-radius:12px;overflow:hidden}
+.li{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;font-size:.92em}
+.li+.li{border-top:1px solid var(--tg-theme-section-separator-color)}
+.m{color:var(--h);white-space:nowrap}
+.ft,.lk{text-align:center;color:var(--l);font-size:.85em;font-weight:500;margin-top:12px}
+.lk{margin:0}
+.rd,.ok{background:rgba(255,59,48,.12);color:#ff3b30;border-radius:10px;padding:7px 10px;font-size:.82em;font-weight:500;margin-bottom:9px}
+.ok{background:rgba(52,199,89,.14);color:#34c759}
+.sg{display:flex;background:var(--s);border-radius:11px;padding:2px}
+.sg button{flex:1;min-height:34px;border-radius:9px;background:none;font-weight:500;font-size:.88em}
+.fc{position:relative;width:128px;height:128px;margin:2px auto 10px}
+.fc svg{transform:rotate(-90deg)}
+circle{fill:none;stroke-width:9;stroke-linecap:round}
+.tr{stroke:var(--s)}
+#pr{transition:stroke-dashoffset .8s}
+.fn{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fn b{font-size:2.3em;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.fn span{font-size:.75em;color:var(--h)}
+.ct{text-align:center;margin-bottom:10px}
+.th{display:flex;align-items:center;gap:9px;color:var(--h);font-weight:500}
+.sp{width:20px;height:20px;animation:sp .8s linear infinite}
+.sp circle{stroke:var(--h);stroke-width:2.6;stroke-dasharray:38 20}
+@keyframes sp{to{transform:rotate(1turn)}}
+.em{text-align:center;padding:4px 0}
+.ic{width:60px;height:60px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.9em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id=a></div>
+<script>
+var W=window.TelegramWidget,A=document.getElementById('a'),D=null,L=0,E='',TO;
+var R=[['time','⏳','Мало времени'],['energy','🪫','Нет сил'],['notready','🤔','Не готов'],['nopc','💻','Нет ПК'],['wait','📨','Жду ответа'],['irrelevant','🗑','Неактуально'],['nowant','🙅','Не хочу'],['other','✍️','Другое']];
+var Z=[['1h','1 ч'],['2h','2 ч'],['eve','Вечер'],['tmr','Завтра']];
+var C=['#007aff','#34c759','#ff9500','#af52de','#ff2d55','#5ac8fa','#5856d6'];
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function pc(p){var h=0;for(var i=0;i<p.length;i++)h=h*31+p.charCodeAt(i)|0;return C[Math.abs(h)%7]}
+function hp(k){try{var H=W.HapticFeedback;k==1?H.impactOccurred('medium'):k==2?H.notificationOccurred('success'):H.selectionChanged()}catch(x){}}
+function rd(){try{D=JSON.parse(W.chatData)}catch(x){D=null}}
+function fail(c){clearTimeout(TO);L=0;E=c;dr()}
+function go(c,k){if(!W)return;if(k)hp(k);E='';L=2;
+W.request(c).then(a=>{try{var r=JSON.parse(a.result);if(!r.ok)fail(r.e||'отказ')}catch(x){}},x=>fail(x.code||'ERR'));
+clearTimeout(TO);TO=setTimeout(()=>{if(L==2)fail('нет ответа')},20000);dr()}
+function sc(n){hp(3);L=n;dr()}
+function B(c,t,cl,k){return'<button class="'+(cl||'')+'" onclick="go(\''+c+'\','+(k||0)+')">'+t+'</button>'}
+function T(r,i,l,c,k){return'<button class=ti onclick="go(\'fin:'+D.t.id+':'+r+'\','+(k||0)+')"><span style="color:'+c+'">'+i+'</span>'+l+'</button>'}
+function hd(l,p){return'<div class=hd><span class=ey>'+l+'</span>'+(p?'<span class=pl>'+p+'</span>':'')+'</div>'}
+function el(){return D&&D.s?Math.max(0,Math.floor((Date.now()/1e3-D.s)/60)):0}
+function ring(){var t=D.t,m=el();return[327*(1-Math.min(1,m/Math.max(1,t.min))),'var(--a)',m]}
+function up(){var x=document.getElementById('pr');if(!x)return;var g=ring();x.setAttribute('stroke-dashoffset',g[0]);x.style.stroke=g[1];document.getElementById('el').textContent=g[2]}
+function dr(){var d=D,t=d&&d.t,h='';
+if(E)h+='<div class=rd>Ошибка: '+e(E)+' — нажми ↻</div>';
+if(!d||d.m=='stale'){h+='<div class="w ct">'+(d?'Карточка устарела':'Нет данных')+' · /now</div>'}
+else if(L==2||d.m=='think'){h+='<div class=th><svg class=sp viewBox="0 0 24 24"><circle cx=12 cy=12 r=9 /></svg>Подбираю задачу…</div>'+(t?'<div class=w>'+e(t.ti)+'</div>':'')}
+else if(d.m=='rec'&&t&&L==1){h='<div class=hd><b>Почему не сейчас?</b><span class=lk onclick="sc(0)">Отмена</span></div><div class=g>';
+R.forEach(r=>h+=B('rej:'+t.id+':'+r[0],'<span>'+r[1]+'</span>'+r[2],'ti'));
+h+='</div><div class=lh>Отложить</div><div class=sg>';Z.forEach(z=>h+=B('snz:'+t.id+':'+z[0],z[1]));h+='</div>'}
+else{if(d.prev)h+='<div class=ok>'+e(d.prev)+'</div>';if(d.red)h+='<div class=rd>'+e(d.red)+'</div>';
+if(d.m=='rec'&&t){h+=hd('Сейчас',d.exp&&Date.now()/1e3>d.exp?'обнови ↻':d.win?'◷ '+d.win+' мин свободно':'')+'<div class=t>'+e(t.ti)+'</div><div class=cs>';
+if(t.p)h+='<span class=c><i style="background:'+pc(t.p)+'"></i>'+e(t.p)+'</span>';
+h+='<span class=c>◷ '+t.min+' мин</span>';
+if(t.d)h+='<span class=c style="color:'+(t.h?'#ff3b30':'#ff9500')+'">'+(t.h?'⚑ ':'')+'до '+e(t.d)+'</span>';
+if(t.f===0)h+='<span class=c>часть — целиком не влезет</span>';
+h+='</div>';
+if(t.why)h+='<div class=w>✦ '+e(t.why)+'</div>';
+h+='<div class=r>'+B('go:'+t.id,'▶ Начать','p',1)+'<button onclick="sc(1)">Не сейчас</button></div>';
+if(d.alt&&d.alt.length){h+='<div class=lh>Или</div><div class=ls>';d.alt.forEach(a=>h+='<div class=li onclick="go(\'alt:'+a[0]+'\',3)"><span>'+e(a[1])+'</span><span class=m>'+a[2]+' мин ›</span></div>');h+='</div>'}}
+else if(d.m=='focus'&&t){var g=ring();h+=hd('В работе','')+'<div class=fc><svg viewBox="0 0 128 128"><circle class=tr cx=64 cy=64 r=52 /><circle id=pr cx=64 cy=64 r=52 stroke-dasharray=327 stroke-dashoffset='+g[0]+' style="stroke:'+g[1]+'"/></svg><div class=fn><b id=el>'+g[2]+'</b><span>из ~'+t.min+' мин</span></div></div><div class="t ct">'+e(t.ti)+'</div><div class=g>'+T('done','✓','Готово','#34c759',2)+T('part','◐','Частично','var(--a)')+T('stuck','■','Застрял','#ff9500')+T('abort','✕','Прервал','#ff3b30')+'</div>'}
+else{var b=d.m=='brk';h+='<div class=em><div class=ic style="background:'+(b?'rgba(255,149,0,.15)':'rgba(52,199,89,.15);color:#34c759')+'">'+(b?'☕':'✓')+'</div><div class=t>'+(b?'Перерыв 15 минут':'Всё разобрано')+'</div><div class=w>'+(b?'Лёгких задач нет. Вода, пройтись, без экрана.':'Напиши или надиктуй новую задачу')+'</div></div>';if(b)h+='<div class=r style="grid-template-columns:1fr">'+B('ref','Я готов','p',1)+'</div>'}
+if(d.note)h+='<div class="w ct">'+e(d.note)+'</div>';
+if(d.m!='focus')h+='<div class=ft onclick="go(\'ref\',3)">↻ Пересчитать</div>'}
+A.className='';A.innerHTML=h;void A.offsetWidth;A.className='in'}
+if(W){rd();W.onEvent('chatDataChanged',()=>{clearTimeout(TO);rd();L=0;E='';dr()})}
+dr();setInterval(()=>{if(D&&D.m=='focus'&&!L)up()},15000);
+</script>

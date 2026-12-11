@@ -1,0 +1,231 @@
+// AI-диспетчер — схема БД (ТЗ v0.2, раздел «Архитектура и данные») + аккаунты.
+//
+// Много пользователей: у каждой строки данных есть user_id. Код никогда не пишет его сам —
+// его подставляет расширение Prisma в src/db.ts из текущего пользователя (AsyncLocalStorage).
+// @default(0) нужен только для типов (поле необязательно в create). Пользователя 0 нет, поэтому
+// запись в обход расширения падает на внешнем ключе — данные не уйдут «никому» или чужому.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Аккаунт. id = 1 — владелец (данные, созданные до аккаунтов, и Telegram-бот).
+model User {
+  id                Int       @id @default(autoincrement())
+  tg_id             BigInt?   @unique // Telegram user_id: вход через бота
+  tg_username       String?
+  name              String?
+  plan              String    @default("free") // тариф: free | … (оплата позже)
+  status            String    @default("active") // active | blocked
+  accepted_terms_at DateTime? // согласие с условиями и политикой (при регистрации)
+  created_at        DateTime  @default(now())
+  last_seen_at      DateTime?
+
+  sessions        Session[]
+  ai              AiCredential?
+
+  projects        Project[]
+  tasks           Task[]
+  recommendations Recommendation[]
+  events          Event[]
+  facts           Fact[]
+  calendar_events CalendarEvent[]
+  settings        Setting[]
+
+  @@map("users")
+}
+
+model Project {
+  id      Int    @id @default(autoincrement())
+  user_id Int    @default(0)
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  name    String
+  short   String // VPNF — уникален в пределах пользователя
+  weight  Float  @default(1)
+  status  String @default("active") // active | archived
+  tasks   Task[]
+
+  @@unique([user_id, short])
+  @@map("projects")
+}
+
+model Task {
+  id                Int       @id @default(autoincrement())
+  user_id           Int       @default(0)
+  user              User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  project_id        Int?
+  project           Project?  @relation(fields: [project_id], references: [id])
+  title             String
+  raw_input         String?
+  status            String    @default("active") // inbox | active | waiting | done | dropped | template
+  due_at            DateTime?
+  due_kind          String? // hard | soft
+  earliest_start_at DateTime?
+  estimate_min      Int?
+  energy            String? // low | med | high
+  context           String    @default("any") // any | pc | outside
+  first_step        String?
+  blocked_reason    String?
+  reject_count      Int       @default(0)
+  snoozed_until     DateTime?
+  waiting_check_at  DateTime? // когда спросить «пришёл ли ответ?»
+  card_message_id   Int? // сообщение с карточкой распознанного — для правки ответом
+  recur             String? // daily — после «Готово» возвращается завтра утром
+  plan_date         String? // YYYY-MM-DD: закреплено вручную на день (перетаскивание в плане недели)
+  plan_order        Int? // порядок внутри дня
+  // Регулярные дела: шаблон (status=template, recur=daily) каждый день порождает задачи на своё время
+  recur_times       String? // «12:30,19:00» — сколько раз в день и когда
+  unit_title        String? // одно действие повтора: «Выложить Reels»
+  parent_id         Int? // задача-экземпляр → шаблон; подзадача → разбитая задача
+  instance_date     String? // YYYY-MM-DD, для экземпляров регулярных дел
+  recur_key         String? // шаблон:дата:номер — защита от дублей (проверка в коде)
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  @@index([status])
+  @@index([user_id, status])
+  @@index([card_message_id])
+  @@index([recur_key])
+  @@index([parent_id])
+  @@map("tasks")
+}
+
+model Recommendation {
+  id              Int      @id @default(autoincrement())
+  user_id         Int      @default(0)
+  user            User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  created_at      DateTime @default(now())
+  shortlist       Json // [{id, S, U, W, F, B, P}]
+  chosen_task_id  Int?
+  first_step      String?
+  why             String?
+  confidence      Float?
+  source          String // llm | fallback | none
+  planner_version String
+  message_id      Int?
+  window_min      Int?
+  card            Json? // готовые chat_data карточки
+  trigger         String? // что вызвало пересчёт
+
+  @@index([user_id, id])
+  @@map("recommendations")
+}
+
+model Event {
+  id                Int      @id @default(autoincrement())
+  user_id           Int      @default(0)
+  user              User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  ts                DateTime @default(now())
+  task_id           Int?
+  recommendation_id Int?
+  type              String // shown | started | rejected | snoozed | completed | partial | stuck | aborted | worked | edited | now_opened | captured | work_logged
+  reason            String?
+  free_text         String?
+  actual_min        Int?
+  project_id        Int? // «Я работаю»: доля времени на проект без задачи (без внешнего ключа — проекты не удаляются)
+  idempotency_key   String?
+
+  @@unique([user_id, idempotency_key])
+  @@index([ts])
+  @@index([user_id, ts])
+  @@index([task_id])
+  @@map("events")
+}
+
+model Fact {
+  id          Int       @id @default(autoincrement())
+  user_id     Int       @default(0)
+  user        User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  text        String
+  source      String?
+  confidence  Float?
+  valid_until DateTime?
+  sensitive   Boolean   @default(false)
+  created_at  DateTime  @default(now())
+
+  @@index([user_id])
+  @@map("facts")
+}
+
+model CalendarEvent {
+  id        Int      @id @default(autoincrement())
+  user_id   Int      @default(0)
+  user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  uid       String
+  start_at  DateTime
+  end_at    DateTime
+  title     String
+  busy      Boolean  @default(true)
+  kind      String   @default("event") // event | class (пара: доступность по оценке 0–3)
+  source    String
+  synced_at DateTime @default(now())
+
+  @@unique([user_id, source, uid, start_at])
+  @@index([start_at])
+  @@index([user_id, start_at])
+  @@map("calendar_events")
+}
+
+model Setting {
+  user_id Int    @default(0)
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  key     String
+  value   Json
+
+  @@id([user_id, key])
+  @@map("settings")
+}
+
+/// Сессия входа в веб-приложение. В cookie — случайный токен, в базе — только его SHA-256.
+model Session {
+  id           String   @id // sha256(токен), hex
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  created_at   DateTime @default(now())
+  last_seen_at DateTime @default(now())
+  expires_at   DateTime
+  ua           String?
+
+  @@index([user_id])
+  @@map("sessions")
+}
+
+/// Запрос на вход: сайт создаёт его, человек подтверждает в Telegram-боте, сайт получает сессию.
+/// kind=install — одноразовый перенос входа в приложение на экране «Домой» (у него на iPhone свои cookie).
+model LoginRequest {
+  id         Int       @id @default(autoincrement())
+  kind       String    @default("login") // login | install
+  code_hash  String    @unique // sha256(код из ссылки t.me/…?start=login_<код> или токена установки)
+  poll_hash  String? // sha256(секрета, который знает только открывший вход браузер)
+  status     String    @default("pending") // pending | seen | confirmed | rejected | used
+  tg_id      BigInt? // кто нажал Start в боте
+  user_id    Int? // подтверждённый пользователь
+  consent    Boolean   @default(false) // человек принял условия на сайте перед входом
+  ua         String?
+  created_at DateTime  @default(now())
+  expires_at DateTime
+
+  @@index([expires_at])
+  @@map("login_requests")
+}
+
+/// Свой ИИ пользователя: вход Codex через ChatGPT (содержимое auth.json) или API-ключ OpenAI.
+/// Хранится только зашифрованным (AES-256-GCM, ключ AI_TOKENS_KEY в .env); в журналы не попадает.
+model AiCredential {
+  id         Int      @id @default(autoincrement())
+  user_id    Int      @unique @default(0)
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  kind       String // chatgpt | apikey
+  enc        String // base64(iv | tag | шифротекст)
+  status     String    @default("ok") // ok | expired — вход сброшен / ключ не принят: приложение просит войти снова
+  failed_at  DateTime?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("ai_credentials")
+}

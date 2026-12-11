@@ -1,0 +1,6 @@
+node_modules
+models
+.env
+bot.log
+src/generated
+backups

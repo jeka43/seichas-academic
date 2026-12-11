@@ -1,0 +1,38 @@
+name: Academic CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: academic
+          POSTGRES_PASSWORD: academic_test_only
+          POSTGRES_DB: dispatcher_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U academic -d dispatcher_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://academic:academic_test_only@127.0.0.1:5432/dispatcher_test
+      ACADEMIC_TEST_DATABASE_URL: postgresql://academic:academic_test_only@127.0.0.1:5432/dispatcher_test
+      BOT_TOKEN: '123456:TEST'
+      LLM_BACKEND: none
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: npm run build
+      - run: npm test
+      - run: npm run check:widget
+      - run: python3 scripts/academic-release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academic-release
+          path: academic-release.zip

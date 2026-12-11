@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Сейчас">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="app.css">
+<title>Сейчас</title>
+</head>
+<body>
+<main id="view" class="view" aria-live="polite"></main>
+
+<form id="compose" class="compose" autocomplete="off">
+  <div class="compose-pill">
+    <textarea id="composeInput" rows="1" placeholder="Новая задача или уточнение…" enterkeyhint="send"></textarea>
+    <button type="button" id="micBtn" class="round-btn mic" aria-label="Надиктовать"></button>
+    <button type="submit" id="sendBtn" class="round-btn send" aria-label="Отправить" hidden></button>
+  </div>
+</form>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="now" class="tab"><span class="ti" data-icon="bolt"></span><span>Сейчас</span></button>
+  <button data-tab="tasks" class="tab"><span class="ti" data-icon="list"></span><span>Задачи</span></button>
+  <button data-tab="day" class="tab"><span class="ti" data-icon="calendar"></span><span>План</span></button>
+  <button data-tab="stats" class="tab"><span class="ti" data-icon="chart"></span><span>Статистика</span></button>
+  <button data-tab="more" class="tab"><span class="ti" data-icon="more"></span><span>Ещё</span></button>
+</nav>
+
+<div id="sheetWrap" class="sheet-wrap" hidden>
+  <div class="sheet-backdrop" data-act="closeSheet"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сейчас — одно дело, которое стоит сделать прямо сейчас</title>
+<meta name="description" content="«Сейчас» смотрит на ваши задачи, сроки и свободное время и показывает одно дело, с которого стоит начать. Таймер, серии, план недели, ввод голосом. Бесплатно.">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сейчас — одно дело, которое стоит сделать прямо сейчас">
+<meta property="og:description" content="Из всех задач — одна, с которой стоит начать. Таймер, серии, план недели, ввод голосом.">
+<meta property="og:url" content="{{URL}}/">
+<meta property="og:image" content="{{URL}}/app/icon-512.png">
+<link rel="canonical" href="{{URL}}/">
+<link rel="icon" type="image/png" href="/app/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="/app/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/app/icon-180.png">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/"><img src="/app/icon-180.png" alt="" width="32" height="32">Сейчас</a>
+  <a class="pill small" href="/app/">Открыть</a>
+</header>
+
+<main>
+  <!-- Первый экран: телефон, где шесть дел сжимаются в одно -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Одно дело.<br>Прямо сейчас.</h1>
+      <p class="lead">«Сейчас» смотрит на все ваши задачи, сроки и свободное время — и показывает одну, с которой стоит начать. Остальное подождёт.</p>
+      <div class="actions">
+        <a class="pill" href="/app/">Открыть приложение</a>
+        <a class="quiet" href="#how">Как начать</a>
+      </div>
+      <p class="note">Бесплатно. Вход через Telegram. Работает в браузере и с экрана «Домой» на iPhone и Android.</p>
+    </div>
+
+    <div class="phone" aria-label="Экран «Сейчас»: из шести дел выбрано одно">
+      <div class="island"></div>
+      <div class="screen">
+        <div class="app-nav"><b>Сейчас</b><span>Вторник, 24 ноября</span></div>
+        <div class="pick" id="pick">
+          <ul class="pile" aria-hidden="true">
+            <li style="--i:0">Купить корм коту</li>
+            <li style="--i:1">Ответить Пете про шрифты</li>
+            <li style="--i:2">Сверстать лендинг</li>
+            <li style="--i:3">Записаться к стоматологу</li>
+            <li style="--i:4">Отчёт по рекламе за неделю</li>
+            <li style="--i:5">Подготовить КП для клиента</li>
+          </ul>
+          <article class="now-card">
+            <div class="chips"><span class="chip"><i class="dot" style="background:var(--blue)"></i>Работа</span><span class="chip red">⚑ завтра 12:00</span><span class="chip">45 мин</span></div>
+            <h2>Подготовить КП для клиента</h2>
+            <p class="why">Срок завтра утром, а до встречи как раз 1 ч 20 мин свободно.</p>
+            <div class="step"><span>Первый шаг</span>Открыть прошлое КП и поменять цены</div>
+            <div class="btn primary">▶ Начать</div>
+            <div class="btn-row"><div class="btn green-t">Уже сделал</div><div class="btn tinted">Не сейчас</div></div>
+          </article>
+        </div>
+        <div class="app-tabs" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Возможности: текст и живой фрагмент интерфейса -->
+  <section class="features" id="features">
+
+    <div class="feature">
+      <div class="f-text">
+        <h2>Карточка «Сейчас» сама подбирает дело</h2>
+        <p>Учитывает сроки, важность проекта, сколько у вас свободного времени до следующей встречи и сколько сил осталось. Объясняет, почему именно это.</p>
+        <p>Не хочется? Нажмите «Не сейчас» и скажите почему — «мало времени», «нет сил», «жду ответа». Карточка подберёт другое и запомнит.</p>
+        <p>Ошиблось со срочностью? «Есть дело важнее» — выберите его из списка, и таймер сразу пойдёт по нему.</p>
+      </div>
+      <div class="f-demo">
+        <div class="sheet-demo">
+          <h3>Почему не сейчас?</h3>
+          <div class="prio"><span>⚡</span><div><b>Есть дело важнее</b><small>Выбрать, чем заняться сейчас</small></div></div>
+          <div class="reasons">
+            <span>⏳ Мало времени</span><span class="on">🪫 Нет сил</span><span>🤔 Не готов</span><span>💻 Нет ПК</span>
+            <span>📨 Жду ответа</span><span>🗑 Неактуально</span>
+          </div>
+          <div class="answer"><b>Ок, на 2 часа — только лёгкое.</b>Вместо КП: «Ответить Пете про шрифты», 10 минут.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-text">
+        <h2>Таймер с паузой и параллельными делами</h2>
+        <p>Начали — пошёл таймер. Отвлеклись — поставьте на паузу, время продолжится с того же места. Делаете два дела сразу, например ждёте рендер и пишете письмо, — запустите второе параллельно.</p>
+        <p>«Готово», «Частично», «Застрял» или «Прервал» — каждое время честно идёт в статистику.</p>
+      </div>
+      <div class="f-demo">
+        <div class="timer-demo">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="ringBar"/></svg>
+          <div class="ring-time"><b id="timer">18:42</b><span>из ~45 мин</span></div>
+          <div class="timer-title">Сверстать лендинг</div>
+          <div class="mini-btns"><span>⏸ Пауза</span><span>＋ Параллельно</span></div>
+          <div class="list-demo">
+            <div class="lh">Идут параллельно</div>
+            <div class="lr"><i class="dot" style="background:var(--indigo)"></i><span class="grow">Рендер ролика</span><b class="tab" id="par">06:15</b></div>
+            <div class="lh">На паузе</div>
+            <div class="lr"><i class="dot" style="background:var(--orange)"></i><span class="grow">Отчёт по рекламе</span><b class="tab muted">12 мин</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-text">
+        <h2>Статистика и серии 🔥</h2>
+        <p>Сколько часов в фокусе за день и неделю, какие проекты забирают время, насколько точно вы оцениваете задачи.</p>
+        <p>Цель дня по фокусу и серии дней подряд — для работы и для каждого регулярного дела. Вечером напомнит, если серия под угрозой.</p>
+      </div>
+      <div class="f-demo">
+        <div class="stats-demo">
+          <div class="streaks">
+            <div class="streak"><b>🔥 12</b><span>дней фокуса</span></div>
+            <div class="streak"><b>🔥 5</b><span>Выложить Reels</span></div>
+          </div>
+          <div class="bars" aria-label="Фокус по дням недели">
+            <div class="goal"><span>цель 4 ч</span></div>
+            <div class="bar" style="--h:72%"><i></i><span>Пн</span></div>
+            <div class="bar" style="--h:88%"><i></i><span>Вт</span></div>
+            <div class="bar" style="--h:54%"><i></i><span>Ср</span></div>
+            <div class="bar" style="--h:96%"><i></i><span>Чт</span></div>
+            <div class="bar today" style="--h:63%"><i></i><span>Пт</span></div>
+            <div class="bar" style="--h:0%"><i></i><span>Сб</span></div>
+            <div class="bar" style="--h:0%"><i></i><span>Вс</span></div>
+          </div>
+          <div class="sum"><b>21 ч 40 мин</b> в фокусе за неделю</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-text">
+        <h2>Регулярные дела, о которых не забыть</h2>
+        <p>«Каждый день в 12:30 и 19:00 выложить Reels» — и в своё время придёт уведомление. Не отметили — напомнит снова через 5 минут, и так пока не сделаете, не начнёте или не отложите.</p>
+        <p>В тихие часы молчит. Уведомления работают и на iPhone — у приложения с экрана «Домой».</p>
+      </div>
+      <div class="f-demo">
+        <div class="notes-demo">
+          <div class="note-card"><img src="/app/icon-180.png" alt=""><div><b>Пора: Выложить Reels · 1 из 2</b><span>Лучшее время — 12:30. Открой, чтобы начать или отметить.</span></div><time>12:30</time></div>
+          <div class="note-card"><img src="/app/icon-180.png" alt=""><div><b>Напоминаю: Выложить Reels</b><span>Время было в 12:30. Отметь «Уже сделал» — тогда перестану.</span></div><time>12:35</time></div>
+          <div class="note-card done"><img src="/app/icon-180.png" alt=""><div><b>Готово ✓</b><span>Серия: 6 дней подряд</span></div><time>12:37</time></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-text">
+        <h2>Задачи текстом и голосом</h2>
+        <p>Пишите или надиктуйте как есть, одним потоком: «завтра до 12 отправить КП, купить корм и позвонить в банк, это минут на пять». Приложение разложит на отдельные дела, проставит сроки, оценки и проекты.</p>
+        <p>Уточнения тоже словами: «КП сдвинули на пятницу» — исправит существующую задачу, а не создаст новую.</p>
+      </div>
+      <div class="f-demo">
+        <div class="capture-demo">
+          <div class="bubble">🎙 «завтра до 12 отправить КП, купить корм и позвонить в банк, это минут на пять»</div>
+          <div class="parsed">
+            <div class="ph">Записал 3 задачи</div>
+            <div class="lr"><i class="dot" style="background:var(--blue)"></i><span class="grow">Отправить КП</span><span class="chip red">⚑ завтра 12:00</span></div>
+            <div class="lr"><i class="dot" style="background:var(--green)"></i><span class="grow">Купить корм коту</span><span class="chip">15 мин</span></div>
+            <div class="lr"><i class="dot" style="background:var(--green)"></i><span class="grow">Позвонить в банк</span><span class="chip">5 мин</span></div>
+          </div>
+          <div class="compose"><span>Новая задача или уточнение…</span><i class="mic">🎙</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-text">
+        <h2>План недели</h2>
+        <p>Задачи заранее разложены по дням: с учётом встреч, дороги, свободных окон и сроков, с запасом на непредвиденное.</p>
+        <p>Хотите иначе — зажмите карточку и перетащите на другой день. «Сейчас» пойдёт в вашем порядке.</p>
+      </div>
+      <div class="f-demo">
+        <div class="week-demo">
+          <div class="day"><b>Пн</b><i style="--c:var(--blue)">КП клиенту</i><i style="--c:var(--green)">Корм</i></div>
+          <div class="day"><b>Вт</b><i style="--c:var(--indigo)">Лендинг</i><i style="--c:var(--indigo)">Лендинг: формы</i></div>
+          <div class="day today"><b>Ср</b><i style="--c:var(--orange)">Отчёт</i><i class="drag" style="--c:var(--blue)">Созвон с Артёмом</i></div>
+          <div class="day"><b>Чт</b><i style="--c:var(--green)">Стоматолог</i></div>
+          <div class="day"><b>Пт</b><i style="--c:var(--blue)">Счета</i><i style="--c:var(--orange)">Итоги недели</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-text">
+        <h2>«Застрял» — и задача становится проще</h2>
+        <p>Не понимаете, с чего начать? Нажмите «Застрял» и выберите, что мешает. Слишком большая — разобьёт на 2–5 шагов по порядку, первый сразу встанет в «Сейчас». Непонятно, как подступиться, — придумает маленькое дело на 10 минут. Ждёте кого-то — уберёт в «Жду» и спросит через 2 дня.</p>
+      </div>
+      <div class="f-demo">
+        <div class="stuck-demo">
+          <div class="was">Сделать сайт для студии</div>
+          <div class="arrow" aria-hidden="true"></div>
+          <ol class="steps">
+            <li class="first"><span class="grow">Собрать 5 сайтов-референсов</span><span class="chip">20 мин</span></li>
+            <li><span class="grow">Набросать структуру страниц</span><span class="chip">30 мин</span></li>
+            <li><span class="grow">Сверстать главную</span><span class="chip">2 ч</span></li>
+            <li><span class="grow">Показать студии и собрать правки</span><span class="chip">30 мин</span></li>
+          </ol>
+          <div class="hint">Первый шаг уже в «Сейчас»</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-text">
+        <h2>Выходной — и серия не сгорит</h2>
+        <p>Отдыхаете — сделайте день выходным: 🌴 у дня в плане недели или «Ещё» → «Выходной», можно заранее. Серии не прервутся: выходной не засчитывается, но и не обрывает их.</p>
+        <p>Уведомлений почти нет: по ежедневным делам — одно «Пора», без повторов каждые 5 минут, без утренней сводки и напоминания о серии. Дела на этот день не планируются.</p>
+      </div>
+      <div class="f-demo">
+        <div class="off-demo">
+          <div class="off-hero"><span class="palm">🌴</span><b>Сегодня выходной</b><small>Серии не сгорят, по ежедневным делам — одно напоминание</small></div>
+          <div class="off-week" aria-label="Неделя: суббота и воскресенье — выходные">
+            <div><b>Чт</b><i>🔥</i></div><div><b>Пт</b><i>🔥</i></div><div class="on"><b>Сб</b><i>🌴</i></div><div class="on"><b>Вс</b><i>🌴</i></div><div><b>Пн</b><i>🔥</i></div>
+          </div>
+          <div class="off-streak"><b>🔥 13</b> дней подряд — выходные не прервали серию</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как начать: это последовательность, поэтому с номерами -->
+  <section class="how" id="how">
+    <h2>Как начать</h2>
+    <ol class="how-steps">
+      <li><h3>Войдите через Telegram</h3><p>Без паролей и почты: бот пришлёт кнопку «Войти». Регистрация — это первый вход.</p></li>
+      <li><h3>Добавьте на экран «Домой»</h3><p>Приложение откроется на весь экран со своей иконкой и сможет присылать уведомления. Покажем, как это сделать на iPhone и Android.</p></li>
+      <li><h3>Расскажите о себе</h3><p>Короткое интервью текстом или голосом: чем занимаетесь, какие проекты, режим дня, что горит. Или вставьте ответ своего ChatGPT — он уже многое о вас знает. Из этого соберутся проекты и задачи.</p></li>
+    </ol>
+    <p class="ai-note">ИИ — по желанию. Подключите свой Codex через аккаунт ChatGPT — и задачи будут разбираться точнее, а карточка «Сейчас» станет умнее. Без него приложение тоже работает: выбирает по срокам, важности и свободному времени.</p>
+  </section>
+
+  <section class="final">
+    <img src="/app/icon-180.png" alt="" width="72" height="72">
+    <h2>Начните с одного дела</h2>
+    <a class="pill" href="/app/">Открыть приложение</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 «Сейчас»</span>
+  <a href="/privacy">Политика конфиденциальности</a>
+  <a href="/terms">Условия использования</a>
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>

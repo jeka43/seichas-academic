@@ -1,0 +1,12 @@
+# HTTPS: сертификат Let's Encrypt выпускается автоматически.
+# Корень домена — сайт-презентация (индексируется). Приложение /app/ и старый секретный путь бот отдаёт
+# с X-Robots-Tag: noindex сам; всё неизвестное — пустой 404.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	reverse_proxy bot:8080
+}
